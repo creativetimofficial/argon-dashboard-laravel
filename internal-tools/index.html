@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regex Tester</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <h2>Cheatsheet</h2>
+            <ul id="cheatsheet-list">
+                <!-- Cheatsheet items will be populated by JS or hardcoded here -->
+                <li data-regex="^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$" title="Email Address">Email Address</li>
+                <li data-regex="^(?:\d{3}|\(\d{3}\))([-/.])\d{3}\1\d{4}$" title="Phone Number (US)">Phone Number (US)</li>
+                <li data-regex="^\d{4}-\d{2}-\d{2}$" title="Date (YYYY-MM-DD)">Date (YYYY-MM-DD)</li>
+                <li data-regex="^#?([a-fA-F0-9]{6}|[a-fA-F0-9]{3})$" title="Hex Color">Hex Color</li>
+                <li data-regex="^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$" title="URL">URL</li>
+                <li data-regex="\d+" title="Numbers">Numbers</li>
+                <li data-regex="\w+" title="Words">Words</li>
+            </ul>
+        </aside>
+        <main class="main-content">
+            <header>
+                <h1>Regex Tester</h1>
+            </header>
+
+            <div class="control-group">
+                <label for="regex-input">Regex Pattern</label>
+                <div class="input-wrapper">
+                    <span class="slash">/</span>
+                    <input type="text" id="regex-input" placeholder="Enter regex pattern..." autocomplete="off">
+                    <span class="slash">/g</span>
+                    <button id="copy-btn" title="Copy to Clipboard">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div id="error-message" class="error-msg"></div>
+            </div>
+
+            <div class="control-group">
+                <label for="test-string">Test String</label>
+                <div class="editor-container">
+                    <div class="backdrop">
+                        <div class="highlights"></div>
+                    </div>
+                    <textarea id="test-string" placeholder="Enter test string here..."></textarea>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
