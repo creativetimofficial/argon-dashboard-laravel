@@ -1,0 +1,198 @@
+:root {
+    --bg-color: #121212;
+    --sidebar-bg: #1e1e1e;
+    --text-color: #e0e0e0;
+    --accent-color: #bb86fc;
+    --input-bg: #2d2d2d;
+    --input-border: #444;
+    --highlight-bg: rgba(187, 134, 252, 0.4);
+    --highlight-current-bg: rgba(3, 218, 198, 0.4);
+    --font-main: 'Inter', sans-serif;
+    --font-mono: 'Fira Code', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    height: 100%;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid #333;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: var(--accent-color);
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.2s;
+    font-size: 0.9rem;
+}
+
+.sidebar li:hover {
+    background-color: #333;
+}
+
+.main-content {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    overflow-y: auto;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    font-size: 0.9rem;
+    color: #aaa;
+    font-weight: 600;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    padding: 5px 15px;
+    font-family: var(--font-mono);
+}
+
+.input-wrapper:focus-within {
+    border-color: var(--accent-color);
+}
+
+.slash {
+    color: #888;
+    font-size: 1.1rem;
+    user-select: none;
+}
+
+#regex-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    padding: 10px;
+    outline: none;
+}
+
+#copy-btn {
+    background: transparent;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s;
+}
+
+#copy-btn:hover {
+    color: var(--accent-color);
+}
+
+.error-msg {
+    color: #cf6679;
+    font-size: 0.85rem;
+    height: 1.2rem;
+}
+
+/* Editor with Highlights */
+.editor-container {
+    position: relative;
+    height: 300px; /* or flex: 1 */
+    font-family: var(--font-mono);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.backdrop, #test-string {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 15px;
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+#test-string {
+    display: block;
+    background: transparent;
+    color: transparent;
+    caret-color: var(--text-color);
+    z-index: 2;
+    resize: none;
+    outline: none;
+}
+
+#test-string:focus {
+    border-color: var(--accent-color);
+}
+
+.backdrop {
+    z-index: 1;
+    background-color: var(--input-bg);
+    color: var(--text-color); /* Text needs to be visible for the backdrop to show it */
+    pointer-events: none;
+}
+
+.highlights {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    color: var(--text-color);
+}
+
+mark {
+    background-color: var(--highlight-bg);
+    border-radius: 3px;
+    color: inherit;
+}
